@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <style>
+    body { width: 360px; font-family: sans-serif; padding: 12px; margin: 0; background: #18181b; color: #f4f4f5; }
+    h3 { margin: 0 0 10px; font-size: 15px; }
+    label { display: block; font-size: 12px; margin: 8px 0 4px; color: #d4d4d8; }
+    input, select, textarea {
+      width: 100%; box-sizing: border-box; padding: 7px 8px; border-radius: 6px;
+      border: 1px solid #3f3f46; background: #27272a; color: #fff; font-size: 12px;
+    }
+    textarea { resize: vertical; min-height: 64px; }
+    .row { display: flex; gap: 6px; margin-top: 8px; }
+    button {
+      flex: 1; padding: 8px; border: none; border-radius: 6px; cursor: pointer;
+      font-size: 12px; font-weight: 600; background: #3b82f6; color: #fff;
+    }
+    button.secondary { background: #3f3f46; }
+    .box {
+      margin-top: 10px; padding: 8px; border-radius: 6px; background: #09090b;
+      border: 1px solid #27272a; font-size: 11px; white-space: pre-wrap; word-break: break-word;
+    }
+    .desc { color: #fde68a; max-height: 110px; overflow: auto; }
+    .code { color: #93c5fd; max-height: 180px; overflow: auto; font-family: Consolas, monospace; }
+    .status { margin-top: 6px; font-size: 11px; color: #a1a1aa; }
+  </style>
+</head>
+<body>
+  <h3>Codiny JS Helper v0.2.0 (AI)</h3>
+
+  <label for="apiKey">Gemini API 키 (로컬 저장)</label>
+  <input id="apiKey" type="password" placeholder="AIza..." />
+
+  <label for="blockType">블록 종류</label>
+  <select id="blockType">
+    <option value="statement">일반 실행 블록 (문장형)</option>
+    <option value="boolean">조건 / 값 블록 (Boolean / 표현식)</option>
+  </select>
+
+  <label for="promptInput">어떤 블록을 만들까요? (동작·입력값·주의점)</label>
+  <textarea id="promptInput" placeholder="예: 블록 이름은 fv49_shake, 입력값 X(세기)를 받아 화면을 흔드는 블록"></textarea>
+
+  <div class="row">
+    <button id="generateBtn">설명 + 스크립트 생성</button>
+    <button id="copyCodeBtn" class="secondary">코드 복사</button>
+  </div>
+
+  <div id="status" class="status">준비됨</div>
+
+  <label>AI 블록 설명</label>
+  <div id="descOut" class="box desc">여기에 블록 동작 설명과 입력 슬롯 안내가 표시됩니다.</div>
+
+  <label>생성된 제너레이터 스크립트</label>
+  <div id="codeOut" class="box code">javascriptGenerator.forBlock[...] 코드가 여기에 표시됩니다.</div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
